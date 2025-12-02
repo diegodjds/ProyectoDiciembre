@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Carrito - FashionWave</title>
+  <link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">FashionWave</div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html" class="cart-link">Carrito <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Carrito de compras</h1>
+    <div id="cart-root"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> FashionWave S.A.</p>
+    </div>
+  </footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function renderCarrito() {
+      const root = document.getElementById('cart-root');
+      const cart = obtenerCarrito();
+      if (!cart || cart.length === 0) {
+        root.innerHTML = '<p>Tu carrito está vacío. <a href="productos.html">Ir a productos</a></p>';
+        actualizarContadorCarrito();
+        return;
+      }
+
+      let html = '<div class="cart-list">';
+      cart.forEach(item => {
+        const prod = productos.find(p => p.id === item.id) || {};
+        html += `
+          <div class="cart-row">
+            <img src="${prod.imagen}" alt="${item.nombre}" class="cart-img"/>
+            <div class="cart-info">
+              <h3>${item.nombre}</h3>
+              <p>Talla: ${item.talla || '-'}</p>
+              <p class="price">$${(item.precio).toFixed(2)}</p>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="actualizarCantidad(${item.id}, ${Math.max(1, item.cantidad - 1)})">-</button>
+                <input type="number" min="1" value="${item.cantidad}" onchange="actualizarCantidad(${item.id}, this.value)"/>
+                <button class="qty-btn" onclick="actualizarCantidad(${item.id}, ${item.cantidad + 1})">+</button>
+              </div>
+              <button class="btn outline small" onclick="eliminarProducto(${item.id})">Eliminar</button>
+            </div>
+            <div class="cart-subtotal">
+              <p>Subtotal</p>
+              <p class="price">$${(item.precio * item.cantidad).toFixed(2)}</p>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      html += `<div class="cart-summary">
+        <p>Total: <strong>$${calcularTotal().toFixed(2)}</strong></p>
+        <a class="btn" href="pagar.html">Proceder al pago</a>
+      </div>`;
+
+      root.innerHTML = html;
+      actualizarContadorCarrito();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCarrito();
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

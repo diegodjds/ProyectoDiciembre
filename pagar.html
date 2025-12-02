@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Pagar - FashionWave</title>
+  <link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">FashionWave</div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html" class="cart-link">Carrito <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Formulario de pago</h1>
+    <div id="checkout-root" class="checkout-form">
+      <form id="checkout-form">
+        <label>Nombre completo
+          <input name="nombre" required />
+        </label>
+
+        <label>Dirección
+          <input name="direccion" required />
+        </label>
+
+        <label>Teléfono
+          <input name="telefono" type="tel" required />
+        </label>
+
+        <label>Método de pago
+          <select name="metodo" required>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="paypal">PayPal</option>
+            <option value="contra">Contraentrega</option>
+          </select>
+        </label>
+
+        <div class="checkout-actions">
+          <button class="btn" type="submit">Pagar</button>
+          <a class="btn outline" href="carrito.html">Volver al carrito</a>
+        </div>
+      </form>
+    </div>
+    <div id="thankyou" style="display:none;">
+      <h2>Gracias por su compra</h2>
+      <p>Se ha registrado su compra correctamente. En breve le enviaremos un comprobante (simulado).</p>
+      <a class="btn" href="index.html">Volver a inicio</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> FashionWave S.A.</p>
+    </div>
+  </footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      actualizarContadorCarrito();
+
+      document.getElementById('checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Simulación del pago: validar que haya productos
+        const cart = obtenerCarrito();
+        if (!cart || cart.length === 0) {
+          alert('El carrito está vacío.');
+          location.href = 'productos.html';
+          return;
+        }
+
+        // Aquí podrías validar campos y "procesar"
+        // Simulación: limpiar carrito y mostrar mensaje
+        guardarCarrito([]);
+        document.getElementById('checkout-form').style.display = 'none';
+        document.getElementById('thankyou').style.display = 'block';
+        actualizarContadorCarrito();
+      });
+    });
+  </script>
+</body>
+</html>

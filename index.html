@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FashionWave - Inicio</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">FashionWave</div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html" class="cart-link">Carrito <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <h1>Tu estilo, tu identidad</h1>
+        <p>Ropa de calidad para hombre y mujer — descubre las novedades.</p>
+        <a class="btn" href="productos.html">Ver productos</a>
+      </div>
+      <div class="hero-image">
+        <!-- usa una imagen en img/hero.jpg o deja vacio -->
+        <img src="img/hero.jpg" alt="Ropa destacada" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <section class="container destacados">
+      <h2>Destacados</h2>
+      <div id="destacados-grid" class="grid"></div>
+    </section>
+
+    <section class="container categorias">
+      <h2>Categorías</h2>
+      <div class="categories">
+        <a class="card category-card" href="productos.html?cat=hombre">Hombre</a>
+        <a class="card category-card" href="productos.html?cat=mujer">Mujer</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> FashionWave S.A. - Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Renderizar 3 destacados (primeros 3 productos)
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('destacados-grid');
+      const destacados = productos.slice(0,3);
+      destacados.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        div.innerHTML = `
+          <img src="${p.imagen}" alt="${p.nombre}" />
+          <h3>${p.nombre}</h3>
+          <p class="price">$${p.precio.toFixed(2)}</p>
+          <div class="card-actions">
+            <a href="producto.html?id=${p.id}" class="btn small">Ver</a>
+            <button class="btn outline small" onclick="agregarAlCarrito(${p.id})">Agregar</button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      actualizarContadorCarrito();
+    });
+  </script>
+</body>
+</html>

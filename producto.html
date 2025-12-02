@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detalle - FashionWave</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">FashionWave</div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="carrito.html" class="cart-link">Carrito <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container product-detail">
+    <div id="detail-root" class="detail-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> FashionWave S.A.</p>
+    </div>
+  </footer>
+
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function getQueryParam(name) {
+      return new URLSearchParams(location.search).get(name);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = Number(getQueryParam('id'));
+      const root = document.getElementById('detail-root');
+      const product = productos.find(p => p.id === id);
+      if (!product) {
+        root.innerHTML = '<p>Producto no encontrado.</p>';
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="detail-images">
+          <img src="${product.imagen}" alt="${product.nombre}" />
+        </div>
+        <div class="detail-info">
+          <h1>${product.nombre}</h1>
+          <p class="price">$${product.precio.toFixed(2)}</p>
+          <p class="desc">${product.descripcion}</p>
+
+          <label for="talla">Talla</label>
+          <select id="talla">
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+
+          <div class="qty-row">
+            <label for="cantidad">Cantidad</label>
+            <input id="cantidad" type="number" min="1" value="1" />
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="add-cart">Agregar al carrito</button>
+            <a class="btn outline" href="productos.html">Seguir comprando</a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('add-cart').addEventListener('click', () => {
+        const cantidad = Number(document.getElementById('cantidad').value) || 1;
+        // enviar talla como extra opcional
+        agregarAlCarrito(product.id, cantidad, document.getElementById('talla').value);
+        // feedback sencillo
+        alert('Producto agregado al carrito');
+        actualizarContadorCarrito();
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      actualizarContadorCarrito();
+    });
+  </script>
+</body>
+</html>
